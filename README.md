@@ -3,6 +3,8 @@
 App web para encontrar novos amigos para o seu pet: cadastre seu bichinho, explore outros
 perfis e veja com quem deu match. Trabalho da disciplina de Desenvolvimento Web.
 
+**[Abrir o app](https://jdvl22.github.io/App-Encontros-para-pets/)**
+
 ![Tela de explorar, com o perfil de um cachorro e os botões Não e Sim](.github/imagens/explorar.png)
 
 ## Funcionalidades
