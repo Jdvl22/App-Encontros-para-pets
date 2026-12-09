@@ -1,8 +1,8 @@
 document.getElementById("formContato").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const nome = document.getElementById("nome").ariaValueMax.trim();
-    const email = document.getElementById("email").ariaValueMax.trim();
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
     const assunto = document.getElementById("assunto").value.trim();
     const mensagem = document.getElementById("mensagem").value.trim();
     const feedback = document.getElementById("feedback");

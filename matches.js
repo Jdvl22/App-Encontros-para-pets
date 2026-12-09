@@ -32,14 +32,22 @@ function exibirMatches() {
         card.classList.add("card");
 
         
-        card.innerHTML = `
-            <img src="${pet.foto}" alt="Foto de ${pet.nome}">
-            <div class="card-info">
-                <h3>${pet.nome}</h3> 
-                <p>${pet.especie}, ${pet.idade} ano(s)</p>
-                <p class="chat-action">Clique para iniciar o Chat</p> 
-            </div>
-        `;
+        const foto = document.createElement("img");
+        foto.src = pet.foto;
+        foto.alt = `Foto de ${pet.nome}`;
+
+        const info = document.createElement("div");
+        info.classList.add("card-info");
+        const nome = document.createElement("h3");
+        nome.textContent = pet.nome;
+        const detalhes = document.createElement("p");
+        detalhes.textContent = `${pet.especie}, ${pet.idade} ano(s)`;
+        const acao = document.createElement("p");
+        acao.classList.add("chat-action");
+        acao.textContent = "Clique para iniciar o Chat";
+        info.append(nome, detalhes, acao);
+
+        card.append(foto, info);
 
         linkChat.appendChild(card); 
 
@@ -50,30 +58,3 @@ function exibirMatches() {
 }
 
 document.addEventListener("DOMContentLoaded", exibirMatches);
-
-document.addEventListener("DOMContentLoaded", function() {
-    const container = document.getElementById("lista-matches");
-    const msg = document.getElementById("mensagem");
-
-    const matches = JSON.parse(localStorage.getItem("matches")) || [];
-
-    if (matches.length === 0) {
-        msg.textContent = "Nenhum match ainda 😿";
-        return;
-    }
-
-    msg.textContent = "";
-
-    matches.forEach(pet => {
-        const card = document.createElement("div");
-        card.classList.add("match-card");
-
-        card.innerHTML = `
-            <img src="${pet.foto}" alt="Pet" class="foto-pet">
-            <h3>${pet.nome}</h3>
-            <p>${pet.especie} • ${pet.idade} anos</p>
-        `;
-
-        container.appendChild(card);
-    });
-});

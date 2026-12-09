@@ -1,10 +1,13 @@
-const pets = [
-    { nome: "Sid", especie: "Cachorro", idade: 7, foto: "imagens/amira.jpg" },
-    { nome: "Cacau", especie: "Cachorro", idade: 3, foto: "imagens/cacau.jpg" }, 
-    { nome: "Nina", especie: "Gato", idade: 4, foto: "imagens/mila.jpg" }, 
-    { nome: "Mila", especie: "Cachorro", idade: 6, foto: "imagens/sid.jpg" },
-    { nome: "Amira", especie: "Gato", idade: 3, foto: "imagens/max.jpg" } 
+const petsDeExemplo = [
+    { nome: "Sid", especie: "Cachorro", idade: 7, foto: "imagens/sid.svg" },
+    { nome: "Cacau", especie: "Cachorro", idade: 3, foto: "imagens/cacau.svg" }, 
+    { nome: "Nina", especie: "Gato", idade: 4, foto: "imagens/nina.svg" }, 
+    { nome: "Mila", especie: "Cachorro", idade: 6, foto: "imagens/mila.svg" },
+    { nome: "Amira", especie: "Gato", idade: 3, foto: "imagens/amira.svg" } 
 ]; 
+// Os pets cadastrados neste navegador aparecem antes dos exemplos.
+const petsCadastrados = JSON.parse(localStorage.getItem("pets")) || [];
+const pets = [...petsCadastrados, ...petsDeExemplo];
 let indicePetAtual = 0; 
 let matchesSalvos = JSON.parse(localStorage.getItem("matches")) || [];
 
@@ -52,7 +55,8 @@ function acaoPet(tipo) {
 
    
     if (tipo === 'like') {
-        matchesSalvos.push(petAtual);
+        const jaSalvo = matchesSalvos.some((pet) => pet.nome === petAtual.nome && pet.foto === petAtual.foto);
+        if (!jaSalvo) matchesSalvos.push(petAtual);
         localStorage.setItem("matches", JSON.stringify(matchesSalvos));
         console.log(`Match dado com ${petAtual.nome}!`);
     } else {

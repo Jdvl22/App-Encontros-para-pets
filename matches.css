@@ -96,3 +96,7 @@ footer {
    
     margin-top: 40px;
 }
+.match-link {
+    color: inherit;
+    text-decoration: none;
+}
