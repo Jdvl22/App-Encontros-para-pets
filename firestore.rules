@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada visitante só acessa as próprias conversas. O que não está aqui fica bloqueado.
+    match /usuarios/{uid}/conversas/{pet}/mensagens/{mensagem} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['texto', 'horario'])
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() > 0
+        && request.resource.data.texto.size() <= 500
+        && request.resource.data.horario == request.time;
+    }
+  }
+}

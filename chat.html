@@ -3,40 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat</title>
+    <title>Chat - Tinder de Pets</title>
     <link rel="stylesheet" href="chat.css">
 </head>
 <body>
   <div class="chat-container">
-    <h2>Chat com o Suporte </h2>
+    <a href="matches.html">← Voltar aos matches</a>
+    <h2 id="chatTitulo">Chat</h2>
 
-    <div id="chatBox" class="chat-box"></div>
+    <div id="chatBox" class="chat-box" aria-live="polite"></div>
+    <p id="chatErro" role="alert"></p>
 
-
-
-  <div class="chat-input-area">
-    <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
-    <button id="sendBtn">Enviar</button>
+    <form id="chatForm" class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Digite sua mensagem..." aria-label="Mensagem" maxlength="500" autocomplete="off">
+      <button id="sendBtn" type="submit" disabled>Enviar</button>
+    </form>
   </div>
-</div>
 
-<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
-
-<script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyDXkAcF9LeTfrOObAxazB-c8r6vtMSw3ps",
-    authDomain: "tinder-pets-b256b.firebaseapp.com",
-    projectId: "tinder-pets-b256b",
-    storageBucket: "tinder-pets-b256b.firebasestorage.app",
-    messagingSenderId: "254331750182",
-    appId: "1:254331750182:web:3ec7be16e293848c0163e7"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore();
-</script>
-
-<script src="chat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>

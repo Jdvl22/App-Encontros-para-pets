@@ -10,7 +10,7 @@ perfis e veja com quem deu match. Trabalho da disciplina de Desenvolvimento Web.
 - Cadastro de pets com nome, tipo, idade e foto
 - Tela de explorar, com os botões "Sim" e "Não"
 - Lista de matches
-- Chat em tempo real com Firebase Firestore
+- Chat separado por pet e privado para cada visitante, com Firebase
 - Formulário de contato com validação (o envio é simulado)
 
 <details>
@@ -20,11 +20,13 @@ perfis e veja com quem deu match. Trabalho da disciplina de Desenvolvimento Web.
 
 ![Lista de matches](.github/imagens/matches.png)
 
+![Chat com um pet](.github/imagens/chat.png)
+
 </details>
 
 ## Tecnologias
 
-HTML, CSS, JavaScript, Node.js, Express e Firebase Firestore.
+HTML, CSS, JavaScript, Node.js, Express e Firebase (Firestore e login anônimo).
 
 ## Como rodar
 
@@ -42,9 +44,17 @@ Abra http://localhost:3000.
 ## Limitações
 
 - Os pets e os matches ficam salvos só no navegador (`localStorage`).
-- O chat é uma sala única, compartilhada por todos os matches.
-- O chat depende do projeto Firebase configurado em `chat.html`.
+- Os pets são de exemplo, então ninguém responde no chat.
+
+## Segurança do chat
+
+Cada visitante recebe um login anônimo. As regras em [`firestore.rules`](firestore.rules) só deixam
+cada um ler e escrever as próprias mensagens, com até 500 caracteres.
+
+Para usar o seu próprio Firebase, ative o login anônimo, publique essas regras e troque os valores
+de `firebase-config.js`.
 
 ## Créditos
 
-Repositório de origem do trabalho: [devjhon23/Tinder-pets](https://github.com/devjhon23/Tinder-pets).
+Desenvolvido por Davila. Trabalho entregue em grupo na disciplina de Desenvolvimento Web; a
+configuração original do Firebase foi feita por um colega.

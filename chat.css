@@ -1,5 +1,33 @@
+body {
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #fffaf5;
+  color: #333;
+}
+
+.chat-container a {
+  color: #c2410c;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.mensagem {
+  width: fit-content;
+  max-width: 80%;
+  margin: 0 0 8px auto;
+  padding: 8px 12px;
+  background: #ffe0d1;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+#chatErro {
+  color: #b91c1c;
+}
+
 .chat-container {
   width: 350px;
+  max-width: calc(100% - 60px);
   margin: 50px auto;
   padding: 20px;
   background: white;
